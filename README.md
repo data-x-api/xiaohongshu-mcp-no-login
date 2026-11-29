@@ -80,6 +80,24 @@ env = { DATAXAPI_API_KEY = "dx_..." }
 
 可以直接连 DataXAPI 的远程 MCP：`https://api.dataxapi.com/mcp`。它除了小红书，还能查抖音、微信和其他平台，接法见 [dataxapi.com/zh/mcp](https://dataxapi.com/zh/mcp/)。
 
+## 常见问题
+
+### 怎么让 Claude Code 读取小红书内容，不用 Cookie？
+
+照上面“30 秒接上”里 Claude Code 的那行命令接好，然后直接用中文提问。它通过 DataXAPI 的接口读公开内容，只需要一把 Key，不需要小红书账号和 Cookie。
+
+### 小红书 MCP 的登录老是失效，怎么办？
+
+要登录的 MCP 用的是你的小红书账号，登录过期就得重新登录。这个不用你的账号，所以不会遇到登录失效。它只能读，要发笔记就不适合用它。
+
+### 一篇笔记的评论怎么多取几页？
+
+`get_note_comments` 每次返回一页，还有下一页时会带上 `next_cursor`。让 AI 接着取，它会把这个值传回去；每页 $0.02。
+
+### 一次大概花多少钱？
+
+按调用次数算，每次 $0.02。比如搜一次笔记，再读 3 篇的全文和各一页评论，一共 7 次，$0.14。搜索或评论没有结果时也算一次，失败不扣费。
+
 ## 说明
 
 - 这是 [DataXAPI](https://dataxapi.com/zh/) 的示例项目，不是小红书的官方项目。文件里只有调用接口的代码，没有爬虫。接口说明见[小红书笔记搜索](https://dataxapi.com/zh/apis/xiaohongshu/notes/search/)。
